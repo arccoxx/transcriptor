@@ -43,3 +43,15 @@ The consumer supplies the content of a map and the meaning of the symbols. The s
 | Does not | Import the consumer, or store its rules or graph | Contain the transducer engine, the composition construction, or the card |
 
 A future import is a change made in pure-symbolic-lm, in that repository, when someone there chooses it. It is not part of this pull request, and this pull request does not edit that repository.
+
+## Update 2026-12-08: vendoring
+
+This section is later than the text above. It supersedes the earlier sentences that say the consumer does not contain the transducer implementation, and that no vendored copy is present.
+
+pure-symbolic-lm now vendors a duplicate of the transcriptor core at `vendor/transcriptor/`. The copy covers the alphabet spec, transition tables, transducer composition, and the Chomsky-level tiers. For that repository those vendored bytes are the runtime source of truth, so the consumer has zero external dependency at runtime.
+
+The substrate and consumer roles still hold as a concept. Transcriptor remains the design home of the core. pure-symbolic-lm remains a consumer of it. What changed is the delivery: the consumer carries a pinned duplicate instead of importing a package.
+
+Sync direction and the pin are recorded in [`vendor/transcriptor/UPSTREAM.md`](https://github.com/arccoxx/pure-symbolic-lm/blob/4f43a471ef1be5c8766103713e7a37515f4d2953/vendor/transcriptor/UPSTREAM.md) on pure-symbolic-lm branch `cursor/vendored-transcriptor-963f` at `4f43a47`. That file says the vendored bytes are the source of truth for pure-symbolic-lm, and the policy is to mirror that copy back upstream, because this repository had no library code when the copy was written.
+
+Another agent is writing that code and may open a mirror pull request here that adds the same code under `src/`. This note does not add that code. This pull request still does not edit pure-symbolic-lm.
