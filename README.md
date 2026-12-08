@@ -90,3 +90,7 @@ A later interoperation with pure-symbolic-lm would be a pipeline across the two 
 | [docs/KOLMOGOROV.md](docs/KOLMOGOROV.md) | Solomonoff, compression, transformers, and the symbolic core |
 | [docs/CHOMSKY.md](docs/CHOMSKY.md) | Regular core, optional pushdown, undecidable Diophantine tier |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Proposed layers, failure rule, interoperation, next steps |
+
+## Implementation (2026-12-08)
+
+This section is later than the sentence above that says the repository is documentation only. The runnable core is `src/transcriptor`, standard library only except a lazy NumPy import in the flat-table batch path. Tests: `PYTHONPATH=src python -m unittest discover -s tests`. Held-out numbers and the run command are in `BENCHMARKS.md`. What was executed, and what was not, is in `AUDIT.md`. The regular-tier optimality argument is `docs/OPTIMALITY.md`. The one-paragraph description that was on the accelerator branch stays: the transcriptor is a circuit that maps one encoding or encryption directly to another, treating text as a transformation between discrete symbol systems. Concept and architecture by Aidan Collins.
