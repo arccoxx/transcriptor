@@ -55,3 +55,7 @@ The substrate and consumer roles still hold as a concept. Transcriptor remains t
 Sync direction and the pin are recorded in [`vendor/transcriptor/UPSTREAM.md`](https://github.com/arccoxx/pure-symbolic-lm/blob/4f43a471ef1be5c8766103713e7a37515f4d2953/vendor/transcriptor/UPSTREAM.md) on pure-symbolic-lm branch `cursor/vendored-transcriptor-963f` at `4f43a47`. That file says the vendored bytes are the source of truth for pure-symbolic-lm, and the policy is to mirror that copy back upstream, because this repository had no library code when the copy was written.
 
 Another agent is writing that code and may open a mirror pull request here that adds the same code under `src/`. This note does not add that code. This pull request still does not edit pure-symbolic-lm.
+
+## Update 2026-12-08: the substrate now has the code
+
+`src/transcriptor` is the implementation. pure-symbolic-lm was not modified. Held-out v2 from that repository at `9f2c911` (sha256 `1d4003fe0ce6a1308bb52237ed39daae7d049fd8637958d85cfb14d1aeceb275`, 54 items) is copied under `benchmarks/fixtures/` so the score can be re-run. Spelling-to-sound is the NRL table compiled to two flat transducers and checked against the regex scan. Phrasebook, morphology, and one-hop ontology are tries. On this machine the flat maps reproduced the symbolic engine's held-out score exactly. The published three-decimal figure 0.852 is 46/54 rounded. This run's exact fraction is in `BENCHMARKS.md`. The reservoir number 0.519 was not re-fit here; the blocker is in `AUDIT.md`.

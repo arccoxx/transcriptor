@@ -138,3 +138,7 @@ Prefer adding the implementation commits to this branch so PR #2 stays the pull 
 - No production code, no tests, no optimality proof, no benchmark numbers, no CI, no tag, no merge.
 - Reservoir core not on pure-symbolic-lm `main` at pause.
 - Torch not installed here. No accelerator-versus-0.852 number exists. Do not quote one.
+
+## Update 2026-12-08: resumed after reservoir merge `9f2c911`
+
+The code, tests, optimality note, benchmark log, and CI live in this branch after this handoff. Numbers and blockers are in `BENCHMARKS.md` and `AUDIT.md`. This section does not replace those files. The pause text above stays.

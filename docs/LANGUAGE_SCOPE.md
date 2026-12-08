@@ -264,3 +264,7 @@ Columns of the result are `f(0,0) f(0,1) f(1,0) f(1,1)`. Each term uses only `~`
 5. There is no primitive for OR, XOR, implication, agreement, or a quantifier. Each of those words is a composition. Adding a glyph for one of them is an abbreviation, not an extension of what can be computed.
 
 That is the sense of "finite symbol table, infinite compositions." Sixteen binary tables, both folds, and every formula built by stacking them, all sit in the regular level of `T`. A formula whose bound variable ranges over an infinite domain, or whose matrix is a context-free predicate, is a different `level` argument. It is not an L0 verb.
+
+## Update 2026-12-08: runnable family
+
+`family.T(Σ_in, Σ_out, level)` builds the machine. `alphabet_of_size` covers k = 1, 2, 26, and 256. A three-symbol Unicode alphabet (`A`, U+1F600, U+10000) is a decoder onto three columns, not a column per scalar. Regular is the Mealy table. Context-free is the one-stack pushdown transducer, and CYK when `productions` is set. Context-sensitive is a noncontracting grammar or a linear-bounded automaton with an explicit length factor. Recursively enumerable, including the name `DIOPHANTINE`, is a Turing machine with a step budget: exhausting the budget returns `unknown` and does not reject. CYK is O(n^3 |G|). Context-sensitive membership is decidable here and PSPACE-complete in general. Recursively enumerable membership is undecidable. None of those three is claimed optimal. The regular-tier claims are in `docs/OPTIMALITY.md`.

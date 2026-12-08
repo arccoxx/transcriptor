@@ -187,3 +187,7 @@ Still not built here.
 2. A trap on a symbol outside the decoder's columns, with the offset reported and no invented output.
 3. A pipeline of two letter-to-letter tables whose paired run matches the product table on the same stream.
 4. A nested-bracket input that traps, rather than a silent wrong parse.
+
+## Update 2026-12-08: the program
+
+The list above is implemented in `src/transcriptor`. `dense.py` is the reference interpreter: a Python list, one cell read per in-alphabet symbol, trace `(state, symbol, next, output)`, trap offset, and SHA-256 of the canonical `TTR1` bytes. `fast.py` is the same function in flat `array.array('i')` buffers addressed by `state * k + symbol`. `batch_codes` is the NumPy path: one gather per time step, no Python strings in that loop. Serial `array.array` indexing still boxes integers; that overhead is measured separately from the gather in `BENCHMARKS.md` and is not claimed to be faster than the reference list. The NRL spelling map is a pipeline of two flat tables (right-to-left annotation, then left-to-right rule choice), two lookups per character, because the product alphabet was not the table that was built. Nested brackets past a fixed depth trap. The parity table and a 256-symbol rotation are both in the tests.
